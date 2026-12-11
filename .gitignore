@@ -27,3 +27,6 @@ dist-ssr
 *.lnk
 # 脚本里 %SystemDrive% 之类没展开时会在当前目录建出同名文件夹
 /%SystemDrive%/
+
+# 说明文档只留本地，不进仓库
+docs/
