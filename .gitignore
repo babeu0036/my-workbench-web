@@ -30,3 +30,7 @@ dist-ssr
 
 # 说明文档只留本地，不进仓库
 docs/
+
+# 本地启动脚本是给自己电脑用的，别人 clone 下来 npm run dev 就够
+/*.bat
+/*.vbs

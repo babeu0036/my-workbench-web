@@ -1,40 +1,31 @@
-# React + TypeScript + Vite
+# 学习工作台
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+个人学习管理 Web 应用。把课程表、任务、竞赛报名、长期目标、知识积累、每周复盘收在一个页面体系里，
+再用「阶段 → 阶段目标 → 任务」把长期方向和每天要做的事连起来。
 
-Currently, two official plugins are available:
+- 技术栈：React 19 + TypeScript + Vite 8
+- 无 UI 库、无路由库、无状态管理库，全部手写
+- 数据默认存在浏览器 localStorage（键名前缀 `workbench.`），可选同步码跨设备
+- 后端只用 Supabase 三样能力：同步表、附件桶、行业动态表
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 本地运行
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # 类型检查 + 打包，产物在 dist/
+npm run preview  # 预览打包结果
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Supabase 用的是可公开的 publishable key，已在源码里，不需要额外配置环境变量。
 
-## 本地启动
+## 目录
 
-- `启动工作台.bat` / `启动工作台.vbs`：起开发服务器（5173）并自动打开浏览器，`.vbs` 版不占窗口
-- `停止工作台.vbs`：关掉占用 5173 的进程
-- `启动.bat`：预览打包产物（4173），需要先跑过一次 `npm run build`
-
-数据全在浏览器 localStorage（键名前缀 `workbench.`），换浏览器或清缓存会丢。
+```
+src/
+  App.tsx          路由与全局状态
+  pages/           首页 / 计划 / 目标 / 知识库 / 复盘 / 设置 / 科目
+  components/      卡片、面板、列表等 29 个组件
+  lib/             25 个模块：数据模型、纯函数、存储、云同步
+  index.css        全部样式
+```
